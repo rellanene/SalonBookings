@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Booking</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        body.edit-page {
+            background-color: #FAF3E0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 50px;
+        }
+
+        .edit-card {
+            background-color: #FFFFFF;
+            padding: 30px 25px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            width: 400px;
+        }
+
+        .edit-card h2 {
+            color: #6C5B7B;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .edit-card label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .edit-card input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .edit-card button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            background-color: #C06C84;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .edit-card button:hover {
+            background-color: #6C5B7B;
+        }
+
+        .edit-card a {
+            display: inline-block;
+            margin-top: 15px;
+            text-align: center;
+            color: #C06C84;
+            text-decoration: none;
+        }
+
+        .edit-card a:hover {
+            color: #6C5B7B;
+        }
+
+        .success {
+            color: #4CAF50;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .error {
+            color: #E74C3C;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body class="edit-page">
+
+<div class="edit-card">
+    <h2>Edit Booking</h2>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="error">{{ messages[0] }}</div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        <p><strong>Client:</strong> {{ booking.name }}</p>
+        <p><strong>Phone:</strong> {{ booking.phone }}</p>
+
+        <label>Hairstyle</label>
+        <input type="text" name="hairstyle" value="{{ booking.hairstyle }}" required>
+
+        <label>Date</label>
+        <input type="date" name="date" value="{{ booking.date }}" required>
+
+        <label>Time</label>
+        <input type="time" name="time" value="{{ booking.time }}" required>
+
+        <button type="submit"> Save Changes</button>
+    </form>
+
+    <a href="{{ url_for('admin') }}">Cancel</a>
+</div>
+
+</body>
+</html>

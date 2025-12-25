@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Glamour Salon Admin</title>
+    <style>
+        /* Root colors */
+        :root {
+            --admin-header: #6C5B7B;
+            --admin-bg: #FAF3E0;
+            --table-header: #4A3F5F;
+            --table-hover: #F8B195;
+            --text-color: #2E2E2E;
+            --btn-primary: #C06C84;
+            --btn-hover: #6C5B7B;
+            --success: #4CAF50;
+            --error: #E74C3C;
+            --button-hover: #6C5B7B;
+        }
+
+        body.admin-page {
+            background-color: var(--admin-bg);
+            font-family: "Segoe UI", Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Header */
+        .admin-header {
+            background-color: var(--admin-header);
+            color: white;
+            padding: 15px 20px;
+            font-size: 24px;
+            font-weight: bold;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-buttons a {
+            margin-left: 10px;
+            text-decoration: none;
+        }
+
+        .admin-btn {
+            background-color: var(--btn-primary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-right: 5px;
+            text-decoration: none;
+        }
+
+        .admin-btn:hover {
+            background-color: var(--btn-hover);
+        }
+
+        .logout-link {
+            color: white;
+            font-weight: bold;
+        }
+
+        .logout-link:hover {
+            text-decoration: none;
+            background-color: #6C5B7B;
+        }
+
+        /* Tables */
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .admin-table th {
+            background-color: var(--table-header);
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .admin-table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            color: var(--text-color);
+        }
+
+        .admin-table tr:hover {
+            background-color: var(--table-hover);
+        }
+    </style>
+</head>
+<body class="admin-page">
+
+    <div class="admin-header">
+        Rella's Salon Admin
+        <div class="header-buttons">
+            <a href="{{ url_for('index') }}">
+                <button class="admin-btn"> Home</button>
+            </a>
+            <a href="{{ url_for('logout') }}" class="logout-link"> Logout</a>
+        </div>
+    </div>
+    
+    
+
+    <h2> Booked Appointments</h2>
+    
+
+<form method="GET" action="{{ url_for('admin') }}" style="margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+    <label for="filter-date" style="font-weight: bold;">Filter by Date:</label>
+    <input type="date" id="filter-date" name="date" value="{{ request.args.get('date', '') }}" style="padding: 8px; border-radius: 5px; border: 1px solid #ccc;">
+    <button type="submit" class="admin-btn"> Filter</button>
+    <a href="{{ url_for('admin') }}" class="admin-btn" style="background-color: #6C5B7B;">Reset</a>
+    
+</form>
+    
+
+    <table class="admin-table">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Hairstyle</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for b in bookings %}
+        <tr>
+            <td>{{ b[0] }}</td>
+            <td>{{ b[1] }}</td>
+            <td>{{ b[2] }}</td>
+            <td>{{ b[3] }}</td>
+            <td>{{ b[4] }}</td>
+            <td>{{ b[5] }}</td>
+            <td>
+                <a href="{{ url_for('edit_booking', booking_id=b[0]) }}" class="admin-btn"> Edit</a>
+                <a href="{{ url_for('delete_booking', booking_id=b[0]) }}" onclick="return confirm('Cancel this booking?')" class="admin-btn"> Cancel</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    
+  <h3>📤 Upload Salon Photos</h3>
+
+<form method="POST" action="{{ url_for('upload_photo') }}" enctype="multipart/form-data">
+    <input type="file" name="photo" required>
+    <button type="submit" class="admin-btn">Upload Photo</button>
+</form>
+    
+
+</body>
+</html>

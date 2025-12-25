@@ -1,0 +1,105 @@
+:root {
+    --primary: #C06C84;
+    --secondary: #6C5B7B;
+    --accent: #F8B195;
+    --background: #FAF3E0;
+    --text: #2E2E2E;
+    --success: #4CAF50;
+    --error: #E74C3C;
+}
+
+/* Global */
+body {
+    background-color: var(--background);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* Header */
+h1, h2 {
+    color: var(--secondary);
+}
+
+/* Links */
+a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+a:hover {
+    color: var(--secondary);
+}
+
+/* Buttons */
+button {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background-color: var(--secondary);
+}
+
+/* Forms */
+input, select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    margin-top: 5px;
+}
+
+label {
+    font-weight: 600;
+}
+
+/* Tables (Admin page) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+th {
+    background-color: var(--secondary);
+    color: white;
+    padding: 10px;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+    background-color: #f7f7f7;
+}
+
+/* Messages */
+.success {
+    color: var(--success);
+    font-weight: bold;
+}
+
+.error {
+    color: var(--error);
+    font-weight: bold;
+}
+
+/* Cards */
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}

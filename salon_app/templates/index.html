@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Login Button -->
+<div style="text-align: right; margin-bottom: 20px;">
+    <a href="{{ url_for('login') }}">
+        <button style="padding: 8px 16px; background-color: #C06C84; color: white; border: none; border-radius: 6px; cursor: pointer;">
+             Admin Login
+        </button>
+    </a>
+    
+</div>
+
+<!-- Login Button -->
+<div style="text-align: left; margin-bottom: 20px;">
+    <a href="{{ url_for('login') }}">
+        <button style="padding: 8px 16px; background-color: #C06C84; color: white; border: none; border-radius: 6px; cursor: pointer;">
+             Choose Your Hair Style
+        </button>
+    </a>
+    
+</div>
+
+<h2>Our Hairstyle Gallery</h2>
+
+<div class="gallery">
+    {% for img in images %}
+        <img src="{{ url_for('static', filename='uploads/' + img.filename) }}">
+    {% endfor %}
+</div>
+
+<a href="{{ url_for('index') }}">Back Home</a>
+
+
+<h2>Select a Hairstyle</h2>
+
+<ul>
+    {% for style in hairstyles %}
+    <li>
+        <strong>{{ style.name }}</strong> – {{ style.price }}
+        <a href="{{ url_for('book', style=style.name) }}">Book</a>
+    </li>
+    
+    
+    
+    {% endfor %}
+</ul>
+{% endblock %}
